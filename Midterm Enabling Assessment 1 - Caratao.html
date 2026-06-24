@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survey Form</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --maroon:#800020;
+    --dark-maroon:#5c0017;
+    --rose:#b76e79;
+    --cream:#fff8f3;
+    --light:#f7e8ea;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:
+        radial-gradient(circle at top left,#f4d9df 0%,transparent 40%),
+        radial-gradient(circle at bottom right,#ead0d6 0%,transparent 40%),
+        linear-gradient(135deg,#fff8f3,#f7e8ea,#f0d8dd);
+}
+
+.form-container{
+    width:100%;
+    max-width:700px;
+}
+
+form{
+    background:rgba(255,255,255,0.95);
+    border:3px solid var(--maroon);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:
+        0 15px 40px rgba(128,0,32,0.15);
+    position:relative;
+    overflow:hidden;
+}
+
+form::before{
+    content:"🌹";
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:35px;
+    opacity:.3;
+}
+
+h1{
+    text-align:center;
+    color:var(--maroon);
+    margin-bottom:5px;
+    font-size:2.3rem;
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--rose);
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-weight:600;
+    color:var(--maroon);
+}
+
+input[type="text"],
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:2px solid #d8a5b0;
+    border-radius:16px;
+    background:#fffaf8;
+    font-size:15px;
+    transition:.3s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:var(--maroon);
+    box-shadow:0 0 15px rgba(128,0,32,0.20);
+}
+
+fieldset{
+    margin-top:22px;
+    border:2px dashed var(--maroon);
+    border-radius:18px;
+    padding:18px;
+}
+
+legend{
+    color:var(--maroon);
+    font-weight:700;
+    padding:0 10px;
+}
+
+.radio-option{
+    display:block;
+    background:#fff8f7;
+    padding:12px;
+    border-radius:12px;
+    margin:10px 0;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.radio-option:hover{
+    background:#f5e1e4;
+}
+
+.radio-option input{
+    margin-right:8px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:25px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(
+        135deg,
+        var(--maroon),
+        #a11d3a
+    );
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(128,0,32,0.30);
+}
+
+.success{
+    display:none;
+    margin-top:15px;
+    text-align:center;
+    color:var(--maroon);
+    font-weight:600;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    color:var(--rose);
+    font-size:.9rem;
+}
+
+@media(max-width:768px){
+
+    form{
+        padding:25px;
+    }
+
+    h1{
+        font-size:1.8rem;
+    }
+
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+
+<form id="googleForm">
+
+    <h1> Survey Form</h1>
+    <p class="subtitle">Your thoughts matter to us ♥</p>
+
+    <label for="name">Full Name</label>
+    <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Enter your name"
+        required
+    >
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <fieldset>
+        <legend>Age Group</legend>
+
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="Under 18" required>
+            Under 18
+        </label>
+
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="18-30">
+            18–30
+        </label>
+
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="31-50">
+            31–50
+        </label>
+
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="51+">
+            51+
+        </label>
+    </fieldset>
+
+    <label for="comments">Comments</label>
+    <textarea
+        id="comments"
+        name="comments"
+        rows="5"
+        placeholder="Share your thoughts..."
+    ></textarea>
+
+    <button type="submit">
+        Submit Response
+    </button>
+
+    <div class="success" id="successMessage">
+        Thank you! Your response has been submitted successfully.
+    </div>
+
+</form>
+
+</div>
+
+<script>
+const scriptURL =
+'https://script.google.com/macros/s/AKfycbzaUh71r0Gl9G_OqBsZVyP85_nNGF1CZAJq3fcXUcPFInpB5QwtOnDr3fV-p9WUulpS/exec';
+
+const form = document.getElementById('googleForm');
+const successMessage = document.getElementById('successMessage');
+
+form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    fetch(scriptURL, {
+        method: 'POST',
+        body: new FormData(form)
+    })
+    .then(() => {
+        successMessage.style.display = 'block';
+        form.reset();
+
+        setTimeout(() => {
+            successMessage.style.display = 'none';
+        }, 4000);
+    })
+    .catch(error => {
+        alert('Error submitting form.');
+        console.error(error);
+    });
+});
+</script>
+
+</body>
+</html>
