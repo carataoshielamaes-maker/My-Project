@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Experience Survey</title>
+<title>Survey Form</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-    --primary:#2E7D32;
-    --secondary:#66BB6A;
-    --light:#E8F5E9;
-    --accent:#A5D6A7;
-    --white:#FFFFFF;
+    --maroon:#800020;
+    --dark-maroon:#5c0017;
+    --rose:#b76e79;
+    --cream:#fff8f3;
+    --light:#f7e8ea;
+    --white:#ffffff;
 }
 
 *{
@@ -27,38 +28,49 @@ body{
     min-height:100vh;
     display:flex;
     justify-content:center;
-    align-items:flex-start;
-    padding:120px 20px 40px;
+    align-items:center;
+    padding:20px;
     background:
-        radial-gradient(circle at top left,#C8E6C9,transparent 35%),
-        radial-gradient(circle at bottom right,#A5D6A7,transparent 35%),
-        linear-gradient(135deg,#E8F5E9,#C8E6C9,#A5D6A7);
+        radial-gradient(circle at top left,#f4d9df 0%,transparent 40%),
+        radial-gradient(circle at bottom right,#ead0d6 0%,transparent 40%),
+        linear-gradient(135deg,#fff8f3,#f7e8ea,#f0d8dd);
 }
 
-.container{
+.form-container{
     width:100%;
-    max-width:850px;
+    max-width:700px;
 }
 
 form{
-    background:rgba(255,255,255,.85);
-    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.95);
+    border:3px solid var(--maroon);
     border-radius:30px;
     padding:40px;
-    box-shadow:0 15px 40px rgba(46,125,50,.15);
-    border:2px solid rgba(255,255,255,.5);
+    box-shadow:
+        0 15px 40px rgba(128,0,32,0.15);
+    position:relative;
+    overflow:hidden;
+}
+
+form::before{
+    content:"🌹";
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:35px;
+    opacity:.3;
 }
 
 h1{
     text-align:center;
-    color:var(--primary);
-    margin-bottom:10px;
-    font-size:2rem;
+    color:var(--maroon);
+    margin-bottom:5px;
+    font-size:2.3rem;
 }
 
 .subtitle{
     text-align:center;
-    color:#4E944F;
+    color:var(--rose);
     margin-bottom:30px;
 }
 
@@ -67,63 +79,71 @@ label{
     margin-top:18px;
     margin-bottom:8px;
     font-weight:600;
-    color:var(--primary);
+    color:var(--maroon);
 }
 
-input[type=text],
+input[type="text"],
 select,
 textarea{
     width:100%;
     padding:14px;
-    border-radius:15px;
-    border:2px solid #C8E6C9;
-    background:white;
+    border:2px solid #d8a5b0;
+    border-radius:16px;
+    background:#fffaf8;
     font-size:15px;
-    transition:.3s;
+    transition:.3s ease;
 }
 
-input:focus,
+input[type="text"]:focus,
 select:focus,
 textarea:focus{
     outline:none;
-    border-color:var(--primary);
-    box-shadow:0 0 12px rgba(46,125,50,.2);
+    border-color:var(--maroon);
+    box-shadow:0 0 15px rgba(128,0,32,0.20);
 }
 
-.section{
-    margin-top:25px;
-    padding:20px;
-    border-radius:20px;
-    background:var(--light);
-    border-left:6px solid var(--primary);
+fieldset{
+    margin-top:22px;
+    border:2px dashed var(--maroon);
+    border-radius:18px;
+    padding:18px;
 }
 
-.option{
+legend{
+    color:var(--maroon);
+    font-weight:700;
+    padding:0 10px;
+}
+
+.radio-option{
     display:block;
-    margin:12px 0;
+    background:#fff8f7;
     padding:12px;
-    background:white;
     border-radius:12px;
+    margin:10px 0;
     cursor:pointer;
     transition:.3s;
 }
 
-.option:hover{
-    background:#DFF5E1;
-    transform:translateX(5px);
+.radio-option:hover{
+    background:#f5e1e4;
 }
 
-.option input{
+.radio-option input{
     margin-right:8px;
 }
 
 button{
     width:100%;
     padding:15px;
-    margin-top:30px;
+    margin-top:25px;
     border:none;
-    border-radius:15px;
-    background:linear-gradient(135deg,#2E7D32,#4CAF50);
+    border-radius:16px;
+    background:linear-gradient(
+        135deg,
+        var(--maroon),
+        #a11d3a
+    );
     color:white;
     font-size:16px;
     font-weight:600;
@@ -132,102 +152,102 @@ button{
 }
 
 button:hover{
-    transform:translateY(-3px);
-    box-shadow:0 10px 25px rgba(46,125,50,.25);
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(128,0,32,0.30);
 }
 
 .success{
     display:none;
+    margin-top:15px;
     text-align:center;
-    margin-top:20px;
-    padding:12px;
-    border-radius:12px;
-    background:#E8F5E9;
-    color:#2E7D32;
+    color:var(--maroon);
     font-weight:600;
 }
 
 .footer{
     text-align:center;
-    margin-top:20px;
-    color:#4E944F;
+    margin-top:15px;
+    color:var(--rose);
     font-size:.9rem;
 }
 
 @media(max-width:768px){
+
     form{
         padding:25px;
     }
 
     h1{
-        font-size:1.6rem;
+        font-size:1.8rem;
     }
+
 }
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<div class="form-container">
 
 <form id="googleForm">
 
-<h1>Student Experience Survey</h1>
+    <h1> Survey Form</h1>
+    <p class="subtitle">Your thoughts matter to us ♥</p>
 
-<p class="subtitle">
-Help us improve student life and campus experience 
-</p>
+    <label for="name">Full Name</label>
+    <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Enter your name"
+        required
+    >
 
-<label>Student Name</label>
-<input type="text" name="studentName" placeholder="Enter your name" required>
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
 
-<label>Year Level</label>
-<select name="year">
-    <option>1st Year</option>
-    <option>2nd Year</option>
-    <option>3rd Year</option>
-    <option>4th Year</option>
-</select>
+    <fieldset>
+        <legend>Age Group</legend>
 
-<div class="section">
-<label>How satisfied are you with your school experience?</label>
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="Under 18" required>
+            Under 18
+        </label>
 
-<label class="option">
-<input type="radio" name="satisfaction" value="Very Satisfied" required>
-Very Satisfied
-</label>
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="18-30">
+            18–30
+        </label>
 
-<label class="option">
-<input type="radio" name="satisfaction" value="Satisfied">
-Satisfied
-</label>
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="31-50">
+            31–50
+        </label>
 
-<label class="option">
-<input type="radio" name="satisfaction" value="Neutral">
-Neutral
-</label>
+        <label class="radio-option">
+            <input type="radio" name="ageGroup" value="51+">
+            51+
+        </label>
+    </fieldset>
 
-<label class="option">
-<input type="radio" name="satisfaction" value="Unsatisfied">
-Unsatisfied
-</label>
-</div>
+    <label for="comments">Comments</label>
+    <textarea
+        id="comments"
+        name="comments"
+        rows="5"
+        placeholder="Share your thoughts..."
+    ></textarea>
 
-<div class="section">
-<label> Any suggestions for improvement?</label>
+    <button type="submit">
+        Submit Response
+    </button>
 
-<textarea name="suggestions" rows="5" placeholder="Share your ideas here..."></textarea>
-</div>
-
-<button type="submit">  Submit Survey</button>
-
-<div class="success" id="successMessage">
-Survey submitted successfully!
-</div>
-
-<div class="footer">
-Thank you for helping improve our school community.
-</div>
+    <div class="success" id="successMessage">
+        Thank you! Your response has been submitted successfully.
+    </div>
 
 </form>
 
@@ -235,7 +255,7 @@ Thank you for helping improve our school community.
 
 <script>
 const scriptURL =
-'https://script.google.com/macros/s/AKfycbwGEJl908WKS0IC2V233bcD53gtbjf0DAh9owDhhHjkBz5SnpQJi50UpX80Ksrglzy_/exec';
+'https://script.google.com/macros/s/AKfycbzaUh71r0Gl9G_OqBsZVyP85_nNGF1CZAJq3fcXUcPFInpB5QwtOnDr3fV-p9WUulpS/exec';
 
 const form = document.getElementById('googleForm');
 const successMessage = document.getElementById('successMessage');
